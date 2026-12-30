@@ -1,21 +1,51 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-bool isPalindrome(string s){
-    string cleaned="";
-    for(char c:s){
-        if(isalnum(c)){
-            cleaned+=tolower(c);
-        }
+int reverse( int n) {
+    int reversed = 0;   
+   
+    while(n>0){
+        int digit= n%10;
+        reversed= reversed*10 + digit;
+        n/=10;
     }
-    string rev= cleaned;
-    reverse(rev.begin() , rev.end());
-    return cleaned == rev;
+    return reversed;
 }
 
+bool isArmstrang(int n){
+    int original=n;
+    int sum=0;
+    while(n>0){
+        int digit= n%10;
+        sum= sum+digit*digit*digit;
+        n=n/10;
+    }
+     return sum==original;
+}
+
+
+int fib(int n){
+    if(n<=1){
+        return n;
+    }
+      return fib(n-1) +fib(n-2);
+}
+
+
+long long factorial(int n){
+    if(n==0 || n==1){
+        return 1;
+    }
+    return n*factorial(n-1);
+}
+
+
+
 int main() {
-    string s = "A man, a plan, a canal: Panama";
-    bool result = isPalindrome(s);
-    cout << "The result is: " << result << endl;
+    int n;
+    cout << "Enter a number: ";
+    cin >> n;
+    cout << " fib : " << fib(n) << endl;
+    cout << " factorial : " << factorial(n) << endl;
     return 0;
 }
